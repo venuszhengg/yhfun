@@ -176,12 +176,12 @@ export default function ServicesPage({ href, language = 'en' }) {
           <div className="services-discovery-copy">
             <div className="services-working-heading">
               <h2 id="working-heading" data-reveal="text">{chinese ? '怎样开始合作' : 'How we work together'}</h2>
-              <p data-reveal="text" data-reveal-order="1">{chinese ? '沟通梳理、方案设计与实施陪跑；可按需安排面对面服务。' : <>Consultations, action planning and support with implementation. In-person<br className="services-desktop-break" /> support can be arranged where needed.</>}</p>
+              <p data-reveal="text" data-reveal-order="1">{chinese ? '先沟通，再选择适合的咨询方式；实施与协调可另行约定。' : <>Start with a discovery call, then choose the consultation that fits. Implementation and coordination can be agreed separately.</>}</p>
             </div>
             <p className="services-eyebrow services-eyebrow--amber" data-reveal="text">{chinese ? '30分钟免费沟通' : 'Start here'}</p>
             <h3 data-reveal="text" data-reveal-order="1">{chinese ? '30分钟免费初步沟通' : 'Free 30-Minute Discovery Call'}</h3>
             <p data-reveal="text" data-reveal-order="2">{chinese ? '聊聊你在想什么，看看我们如何帮你。' : "Tell us what's on your mind, and let's see how we can help."}</p>
-            <ServiceAction href={discoveryHref}>{chinese ? '预约免费咨询' : 'Book your free discovery call'}</ServiceAction>
+            <ServiceAction href={discoveryHref}>{chinese ? '预约免费沟通' : 'Book your free discovery call'}</ServiceAction>
           </div>
         </div>
       </section>
@@ -191,16 +191,16 @@ export default function ServicesPage({ href, language = 'en' }) {
           <h2 id="options-heading" data-reveal="text">{chinese ? '选择最适合你的支持' : 'Choose what would help you most'}</h2>
           <div className="services-options-grid">
             <article className="services-option" data-reveal="text">
-              <h3>{chinese ? '问题梳理' : 'Focused Consultation'}</h3>
+              <h3>{chinese ? '聚焦咨询' : 'Focused Consultation'}</h3>
               <ul className="services-star-list">
                 <li>{chinese ? '通常每次60分钟。' : 'Typically 60 minutes per session.'}</li>
                 <li>{chinese ? '梳理情况。' : 'Work through the situation.'}</li>
                 <li>{chinese ? '找到行动起点。' : 'Identify a starting point.'}</li>
               </ul>
-              <p className="services-addon">{chinese ? '需要时可另加定制方案。' : 'Tailored action plan available as an add-on.'}</p>
+              <p className="services-addon">{chinese ? '咨询时聚焦一个关键问题。' : 'A focused session for one key issue.'}</p>
             </article>
             <article className="services-option" data-reveal="text" data-reveal-order="1">
-              <h3>{chinese ? '问题梳理＋定制方案' : 'Consultation & Tailored Action Plan'}</h3>
+              <h3>{chinese ? '咨询＋定制行动方案' : 'Consultation & Tailored Action Plan'}</h3>
               <ul className="services-star-list">
                 <li>{chinese ? '理清问题。' : 'Map out the problem.'}</li>
                 <li>{chinese ? '明确下一步。' : 'Define the next step.'}</li>
@@ -211,9 +211,9 @@ export default function ServicesPage({ href, language = 'en' }) {
               <p className="services-eyebrow services-eyebrow--amber">{chinese ? '按需另约' : 'Optional, by separate agreement'}</p>
               <h3>{chinese ? '按需实施与统筹' : 'Implementation and coordination'}</h3>
               <ul className="services-star-list">
-                <li>{chinese ? '通常每次60分钟。' : 'Typically 60 minutes per session.'}</li>
-                <li>{chinese ? '梳理实际情况。' : 'Work through the situation.'}</li>
-                <li>{chinese ? '找到行动起点。' : 'Identify a starting point.'}</li>
+                <li>{chinese ? '把行动方案落到实际工作中。' : 'Put the agreed plan into practice.'}</li>
+                <li>{chinese ? '跟进反馈与遇到的问题。' : 'Follow up on feedback and issues.'}</li>
+                <li>{chinese ? '按约定调整实施步骤。' : 'Adjust implementation steps as agreed.'}</li>
               </ul>
             </article>
           </div>

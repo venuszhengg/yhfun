@@ -3,6 +3,10 @@
   "name": "yhfun",
   "compatibility_date": "2026-11-09",
   "main": "./worker/contact.js",
+  "routes": [
+    { "pattern": "yhfunhq.com/*", "zone_name": "yhfunhq.com" },
+    { "pattern": "www.yhfunhq.com/*", "zone_name": "yhfunhq.com" }
+  ],
   "previews": {},
   "assets": {
     "directory": "./dist",

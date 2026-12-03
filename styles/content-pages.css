@@ -41,6 +41,19 @@
   color: #ebece0;
 }
 
+.content-title-mobile {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .contact-page .content-title-desktop {
+    display: none;
+  }
+  .contact-page .content-title-mobile {
+    display: inline;
+  }
+}
+
 .content-main p,
 .content-main li {
   color: var(--color-text);

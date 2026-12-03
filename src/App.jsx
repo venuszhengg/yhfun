@@ -24,7 +24,7 @@ const ContentPage = lazy(loadContentPage)
 // Desktop geometry/type now follow the supplied Figma CSS. Missing assets/copy remain documented.
 const content = {
   en: { nav: ['Home', 'Services', 'Case Studies', 'About Us', 'Contact'], menu: 'Menu', close: 'Close menu', skip: 'Skip to content', title: 'Your', emphasis: 'problem-solving partner.', body: 'Make sense of your challenges and find a clear way forward.', action: 'Explore our services', contact: 'Get in touch', pending: 'This page is outside the Home preview. Its destination is reserved for a later build.', back: 'Back to Home' },
-  'zh-Hans': { nav: ['首页', '服务', '案例研究', '关于我们', '联系我们'], menu: '菜单', close: '关闭菜单', skip: '跳至正文', title: '你的', emphasis: '问题解决伙伴', body: '一起理清眼前的问题，找到能开始的下一步。', action: '探索我们的服务', contact: '联系我们', pending: '本页尚未纳入首轮预览，已为下一阶段预留链接。', back: '返回首页' },
+  'zh-Hans': { nav: ['首页', '服务', '优选案例', '关于我们', '联系我们'], menu: '菜单', close: '关闭菜单', skip: '跳至正文', title: '你的', emphasis: '问题解决伙伴', body: '一起理清眼前的问题，找到能开始的下一步。', action: '探索我们的服务', contact: '联系我们', pending: '本页尚未纳入首轮预览，已为下一阶段预留链接。', back: '返回首页' },
 }
 const routes = ['', 'services', 'case-studies', 'about', 'contact']
 const policyTitles = { privacy: 'Privacy Policy', terms: 'Terms of Service', refunds: 'Refunds & Cancellations Policy' }

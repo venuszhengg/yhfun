@@ -145,7 +145,7 @@ describe('Contact form preview submission', () => {
     await user.click(screen.getByRole('button', { name: 'Send enquiry' }))
 
     const completion = await screen.findByRole('status')
-    expect(within(completion).getByText('Your enquiry has been received.')).toBeInTheDocument()
+    expect(within(completion).getByText('Thanks for your enquiry. We’ll be in touch. Feel free to reach out on WeChat or our other social channels.')).toBeInTheDocument()
     expect(completion).not.toHaveTextContent(/preview|demo|simulation|no enquiry was sent/i)
     expect(fetch).not.toHaveBeenCalled()
     expect(xhrOpen).not.toHaveBeenCalled()
@@ -166,9 +166,9 @@ describe('Contact form preview submission', () => {
     await user.click(screen.getByRole('button', { name: 'Send enquiry' }))
 
     const status = await screen.findByRole('alert')
-    expect(status).toHaveTextContent('Website submission is not configured.')
+    expect(status).toHaveTextContent('We couldn’t send your enquiry.')
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
-    expect(fetch).not.toHaveBeenCalled()
+    expect(fetch).toHaveBeenCalledTimes(1)
     expect(xhrOpen).not.toHaveBeenCalled()
     expect(xhrSend).not.toHaveBeenCalled()
   })
@@ -188,7 +188,7 @@ describe('Contact form configured production submission', () => {
 
     const completion = await screen.findByRole('status')
     expect(completion).toHaveTextContent('Thanks, Alex Murphy.')
-    expect(completion).toHaveTextContent('Your enquiry has been received.')
+    expect(completion).toHaveTextContent('Thanks for your enquiry. We’ll be in touch. Feel free to reach out on WeChat or our other social channels.')
     expect(completion).toHaveTextContent('alex@example.com')
     expect(completion).toHaveTextContent('General enquiries')
     expect(fetch).toHaveBeenCalledTimes(1)
@@ -226,7 +226,7 @@ describe('Contact form configured production submission', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Send enquiry' }))
-    expect(await screen.findByRole('status')).toHaveTextContent('Your enquiry has been received.')
+    expect(await screen.findByRole('status')).toHaveTextContent('Thanks for your enquiry. We’ll be in touch. Feel free to reach out on WeChat or our other social channels.')
     expect(fetch).toHaveBeenCalledTimes(2)
   })
 })

@@ -43,8 +43,8 @@ const COPY = {
     notConfigured: 'Website submission is not configured. Please try again later or contact us directly.',
     failed: 'We couldn’t send your enquiry. Your details are still here; please check your connection and try again.',
     successTitle: (name) => `Thanks, ${name}.`,
-    successMessage: 'Your enquiry has been received.',
-    successNext: () => 'We’ll review your message and follow up by email.',
+    successMessage: 'Thanks for your enquiry. We’ll be in touch. Feel free to reach out on WeChat or our other social channels.',
+    successNext: () => '',
     successEmailLabel: 'Replying to',
     successEnquiryLabel: 'Enquiry type',
     successAnnouncement: 'Your enquiry has been received successfully.',
@@ -86,8 +86,8 @@ const COPY = {
     notConfigured: '网站咨询提交功能尚未配置。请稍后重试或直接联系我们。',
     failed: '未能发送您的咨询。已保留填写内容；请检查网络连接后重试。',
     successTitle: (name) => `谢谢您，${name}。`,
-    successMessage: '我们已收到您的咨询。',
-    successNext: () => '我们会查看您的留言，并通过电子邮件回复。',
+    successMessage: '提交成功！我们会通过邮件与你联系。你也可以通过微信或社交媒体账号联系我们。',
+    successNext: () => '',
     successEmailLabel: '回复至',
     successEnquiryLabel: '咨询类型',
     successAnnouncement: '您的咨询已成功提交。',
@@ -333,11 +333,7 @@ export default function ContactForm({ href, language = 'en' }) {
       return
     }
 
-    const submissionEndpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT?.trim()
-    if (!submissionEndpoint) {
-      setStatusMessage(copy.notConfigured)
-      return
-    }
+    const submissionEndpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT?.trim() || '/api/contact'
 
     submissionLockRef.current = true
     setSubmissionState('sending')
@@ -572,7 +568,7 @@ export default function ContactForm({ href, language = 'en' }) {
 
         <div className="contact-privacy" hidden={complete}>
           <span className="contact-privacy-icon"><ShieldIcon /></span>
-          <p>{copy.privacyBefore} <a href={href('privacy', language === 'zh-Hans' ? 'en' : undefined)}>Privacy Policy</a> {copy.privacyAfter}</p>
+          <p>{copy.privacyBefore} <a href={href('privacy', language === 'zh-Hans' ? 'zh-Hans' : 'en')}>{language === 'zh-Hans' ? '隐私政策' : 'Privacy Policy'}</a> {copy.privacyAfter}</p>
         </div>
 
         <div className="contact-form-actions">

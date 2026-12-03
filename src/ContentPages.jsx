@@ -199,13 +199,13 @@ function PageAction({ href, children, tone = 'amber' }) {
   return <ActionButton href={href} variant={variant} tone={tone === 'olive' ? 'olive' : 'amber'} className="content-action">{children}</ActionButton>
 }
 
-function ContentHero({ eyebrow, title, href, image, action = 'Explore our services', secondary = 'Book your free discovery call', alignment = 'left' }) {
+function ContentHero({ eyebrow, title, titleMobile, href, image, action = 'Explore our services', secondary = 'Book your free discovery call', alignment = 'left' }) {
   const discoveryHref = `${href('contact')}&enquiry=discovery#contact-form`
   return <section className={`content-hero hero-cutout-hero${alignment === 'center' ? ' content-hero--centered' : ''}`} data-curtain-hero aria-label={eyebrow}>
     <div className="content-hero-media" aria-hidden="true"><img src={image} alt="" /></div>
     <div className="content-hero-copy" data-curtain-copy>
-      <p className="content-eyebrow" data-hero-reveal="eyebrow">{eyebrow}</p>
-      <h1 data-hero-reveal="headline">{title}</h1>
+      {eyebrow && <p className="content-eyebrow" data-hero-reveal="eyebrow">{eyebrow}</p>}
+      <h1 data-hero-reveal="headline"><span className="content-title-desktop">{title}</span>{titleMobile && <span className="content-title-mobile">{titleMobile}</span>}</h1>
     </div>
     <div className="content-hero-actions hero-cutout-actions" data-hero-reveal="actions" data-curtain-actions>
       {action && <PageAction href={href('services')} tone="olive">{action}</PageAction>}
@@ -253,7 +253,7 @@ function CaseStudiesPage({ href, language }) {
 
   return <div className="content-main case-studies-page">
     <div className="hero-curtain-track content-curtain-track case-studies-curtain-track" data-hero-curtain>
-      <ContentHero eyebrow={chinese ? '案例研究' : 'Case studies'} title={chinese ? '优选案例' : 'Featured case studies.'} href={href} image="/images/heroes/case-studies-hero.png" {...(chinese ? { action: '了解我们的服务', secondary: '预约30分钟免费初步沟通' } : {})} />
+      <ContentHero eyebrow={chinese ? null : 'Case studies'} title={chinese ? '优选案例' : 'Featured case studies.'} href={href} image="/images/heroes/case-studies-hero.png" {...(chinese ? { action: '了解我们的服务', secondary: '预约30分钟免费初步沟通' } : {})} />
       <div className="hero-curtain-content">{renderStory(caseStudies[0], 0)}</div>
     </div>
     <div className="case-study-list full-width-background">
@@ -282,7 +282,7 @@ function AboutPage({ href, language }) {
       <div className="hero-curtain-content">
         <section className="about-intro content-section full-width-background" aria-labelledby="about-intro-heading">
           <div className="about-intro-art" data-reveal="visual"><img src={artwork('about-us.svg')} alt="" loading="lazy" /></div>
-          <div><h2 id="about-intro-heading" data-reveal="text">{chinese ? '公司介绍' : 'About Y.H.FUN'}</h2><p data-reveal="text" data-reveal-order="1">{chinese ? 'Y. H. FUN是个人、独立经营者与精简团队的问题解决伙伴。我们一起理清问题，在实践中尝试、调整，留下能重复使用的方法和工具。' : 'Y. H. FUN is a problem-solving partner for individuals, independent business owners and small teams. We work through problems together, test ideas and make adjustments along the way, leaving you with methods and tools you can use again.'}</p></div>
+          <div><h2 id="about-intro-heading" data-reveal="text">{chinese ? '公司介绍' : 'About Y. H. FUN'}</h2><p data-reveal="text" data-reveal-order="1">{chinese ? 'Y. H. FUN 是个人、独立经营者与精简团队的问题解决伙伴。我们一起理清问题，在实践中尝试、调整，留下能重复使用的方法和工具。' : 'Y. H. FUN is a problem-solving partner for individuals, independent business owners and small teams. We work through problems together, test ideas and make adjustments along the way, leaving you with methods and tools you can use again.'}</p></div>
         </section>
       </div>
     </div>
@@ -315,6 +315,7 @@ function ContactPage({ href, language }) {
       <ContentHero
         eyebrow={chinese ? '联系我们' : 'Contact us'}
         title={chinese ? <>告诉我们您在考虑什么，<br />看看我们可以如何帮忙。</> : <>Tell us what’s on your mind,<br />let’s see how we can help.</>}
+        titleMobile={chinese ? '告诉我们您在考虑什么？' : 'Tell us what’s on your mind'}
         href={href}
         image="/images/heroes/contact-us-hero.png"
         action={null}

@@ -90,6 +90,14 @@ h1 { font: 700 var(--type-section-size)/var(--type-section-line) var(--font-en);
 h2 { font: 700 var(--type-heading-h2-size)/var(--type-heading-h2-line) var(--font-en); letter-spacing: var(--type-heading-h2-tracking); }
 h3 { font: 500 var(--type-heading-h3-size)/var(--type-heading-h3-line) var(--font-en); }
 p { font: inherit; }
+:root:not([lang='zh-Hans']) :is(h1, h2) {
+  letter-spacing: normal;
+  word-spacing: 2px;
+}
+:root[lang='zh-Hans'] :is(h1, h2) {
+  letter-spacing: normal;
+  word-spacing: normal;
+}
 #site-top h3 { color: #2C2C26; }
 #site-top p { color: #515248; }
 #site-top #main h3 { color: #2C2C26; }

@@ -2,7 +2,7 @@ import { parsePhoneNumberFromString } from 'libphonenumber-js/max'
 
 const recipients = {
   'General enquiries': 'hello@yhfunhq.com',
-  'Free discovery call': 'info@yhfunhq.com',
+  'Free discovery call': 'hello@yhfunhq.com',
 }
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const maxBodyBytes = 16 * 1024
@@ -65,6 +65,15 @@ function validate(data) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+    const cfVisitor = request.headers.get('CF-Visitor') || ''
+    const isHttp = cfVisitor.includes('"scheme":"http"')
+    if (isHttp || url.protocol === 'http:' || url.hostname === 'www.yhfunhq.com') {
+      const destination = new URL(url)
+      destination.protocol = 'https:'
+      destination.hostname = 'yhfunhq.com'
+      destination.port = ''
+      return Response.redirect(destination.toString(), 301)
+    }
     if (url.pathname !== '/api/contact') return env.ASSETS.fetch(request)
     if (request.method !== 'POST') return respond(405, 'Method not allowed')
     if (request.headers.get('Origin') !== url.origin) return respond(403, 'Invalid origin')

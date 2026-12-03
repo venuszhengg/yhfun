@@ -9,7 +9,7 @@ const groups = [
     links: [
       ['', 'Home', '首页'],
       ['services', 'Services', '服务'],
-      ['case-studies', 'Case Studies', '案例研究'],
+      ['case-studies', 'Case Studies', '优选案例'],
       ['about', 'About Us', '关于我们'],
       ['contact', 'Contact', '联系'],
     ],

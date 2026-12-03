@@ -4,7 +4,7 @@ import Footer from '../Footer.jsx'
 
 describe.each([
   ['en', 'Explore', 'Case Studies'],
-  ['zh-Hans', '探索', '案例研究'],
+  ['zh-Hans', '探索', '优选案例'],
 ])('Footer in %s', (language, group, label) => {
   it('links to Case Studies and retains the other footer controls', () => {
     render(<Footer language={language} href={(route = '') => `/?lang=${language}${route ? `&page=${route}` : ''}`} year={2026} />)

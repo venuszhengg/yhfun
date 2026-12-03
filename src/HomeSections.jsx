@@ -18,10 +18,10 @@ const steps = [
   ['Adjust or expand', 'Use the feedback to decide what to invest next.', 'adjust-or-expand.svg', 'Step-05.svg'],
 ]
 const situations = [
-  <>My business has hit a sticking point. What should I tackle first?</>,
-  <>There’s too much to do, and your team and processes aren’t working smoothly.</>,
-  <>Too many options, and I’m not sure what to do next.</>,
-  <>I want to make a change, but I don't know where to start.</>,
+  <>My business has hit a sticking point. What should I <strong>tackle first</strong>?</>,
+  <>There’s too much to do, and your <strong>team</strong> and processes aren’t working smoothly.</>,
+  <>Too many <strong>options</strong>, and I’m not sure what to do next.</>,
+  <>I want to make a <strong>change</strong>, but I don't know where to start.</>,
 ]
 const artworkUrl = (file) => `/images/mockup-illustrations/${encodeURI(file)}`
 
@@ -199,12 +199,11 @@ export function HomeSections({ href, language = 'en' }) {
           <feColorMatrix type="matrix" values="-1.13157895 0 0 0 1.36831785 0 -1.10447761 0 0 1.42218320 0 0 -1.12234043 0 1.12707551 0 0 0 1 0" />
         </filter>
       </svg>
-      <div className="process-heading"><h2 id="process-heading" data-reveal="text">{chinese ? '先试一小步，再决定下一步投入。' : <>Start small before deciding where<br />to invest next</>}</h2>
-        <p data-reveal="text" data-reveal-order="1">{chinese ? '用实际反馈，帮助下一步选择。' : 'Use what you learn in practice to decide what comes next.'}</p></div>
+      <div className="process-heading"><h2 id="process-heading" data-reveal="text">{chinese ? '先试一小步，再决定下一步投入。' : <>Start small before deciding where<br />to invest next</>}</h2></div>
       <ol className="process-timeline" ref={processTimelineRef}>
-        {visibleSteps.map(([title, body, illustration, marker], i) => <li className={`process-step step-${i + 1}`} key={title}>
+        {visibleSteps.map(([title, , illustration, marker], i) => <li className={`process-step step-${i + 1}`} key={title}>
           <div className="step-marker"><img src={artworkUrl(`Steps Section/${marker}`)} alt="" loading="lazy" /><span className="step-marker-number" aria-hidden="true">{i + 1}</span></div>
-          <div className="step-content" data-reveal="visual"><h3>{title}</h3><p>{body}</p><img className="home-artwork process-artwork" src={artworkUrl(`Page=home, Section=${illustration}`)} alt="" loading="lazy" /></div>
+          <div className="step-content" data-reveal="visual"><h3>{title}</h3><img className="home-artwork process-artwork" src={artworkUrl(`Page=home, Section=${illustration}`)} alt="" loading="lazy" /></div>
         </li>)}
       </ol>
       <ActionButton href={href('contact')}>{chinese ? '开启探索之旅' : 'Begin your journey'}</ActionButton>

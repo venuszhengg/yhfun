@@ -18,7 +18,7 @@ const FEEDBACK_MS = 1800;
 const HOVER_QUERY = '(hover: hover) and (pointer: fine) and (min-width: 768px)';
 const WECHAT_QR_SRC = '/images/contact/333.JPG';
 const WECHAT_PANEL_ID = 'yhfc-wechat-panel';
-const DISPLAY_NAMES = { rednote: 'Rednote' };
+const DISPLAY_NAMES = { rednote: 'Rednote', rednoteZh: '小红书', wechatZh: '微信' };
 const displayHandle = (channel) => (channel.handle.startsWith('@') ? channel.handle : `@${channel.handle}`);
 
 const COPY = {
@@ -32,7 +32,7 @@ const COPY = {
     copyFailure: 'Could not copy. Please copy it manually:',
     wechatQr: 'WeChat QR code',
     qrDescription: 'Scan the QR code to connect with us on WeChat, or copy our WeChat ID.',
-    qrAlt: 'Y.H.FUN WeChat contact QR code',
+    qrAlt: 'Y. H. FUN WeChat contact QR code',
     copyWechatId: 'Copy WeChat ID',
     copied: 'Copied',
     opensNewTab: 'opens in a new tab',
@@ -47,7 +47,7 @@ const COPY = {
     copyFailure: '复制失败，请手动复制：',
     wechatQr: '微信二维码',
     qrDescription: '使用微信扫描二维码或复制我们的微信号。',
-    qrAlt: 'Y.H.FUN 微信联系二维码',
+    qrAlt: 'Y. H. FUN 微信联系二维码',
     copyWechatId: '复制微信号',
     copied: '已复制',
     opensNewTab: '在新标签页打开',
@@ -254,7 +254,9 @@ export default function ContactChannels({ language = 'en' }) {
         <h3 className="yhfc-heading">{labels.social}</h3>
         <div className="yhfc-social-list">
           {SOCIAL_CHANNELS.map((channel) => {
-            const name = DISPLAY_NAMES[channel.id] || channel.name;
+            const name = language === 'zh-Hans'
+              ? (channel.id === 'wechat' ? '微信' : channel.id === 'rednote' ? '小红书' : channel.name)
+              : (DISPLAY_NAMES[channel.id] || channel.name);
             if (channel.id === 'wechat') {
               return <WeChatChannel key={channel.id} channel={{ ...channel, name }} labels={labels} onCopy={copyValue} />;
             }
