@@ -194,7 +194,7 @@ describe('Contact form configured production submission', () => {
     await fillValidChineseForm(user)
     await user.click(screen.getByRole('button', { name: '发送咨询' }))
 
-    expect(await screen.findByRole('status')).toHaveTextContent('提交成功！我们会通过邮件与你联系。你也可以通过微信或社交媒体账号联系我们。')
+    expect(await screen.findByRole('status')).toHaveTextContent('提交成功！我们会通过邮件与您联系。您也可以通过微信或其他社交媒体联系我们。')
     expect(fetch).toHaveBeenCalledTimes(1)
   })
 
