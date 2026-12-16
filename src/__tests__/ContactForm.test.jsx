@@ -17,6 +17,14 @@ async function fillValidForm(user) {
   await user.type(screen.getByLabelText('How can we help?'), 'I would like to discuss a project.')
 }
 
+async function fillValidChineseForm(user) {
+  await user.click(screen.getByRole('button', { name: '咨询类型' }))
+  await user.click(screen.getByRole('option', { name: '一般咨询' }))
+  await user.type(screen.getByLabelText('您的姓名'), '张明')
+  await user.type(screen.getByLabelText('电子邮箱'), 'zhang@example.com')
+  await user.type(screen.getByLabelText('我们可以如何帮助您？'), '我想了解相关服务。')
+}
+
 describe('Contact form validation', () => {
   it('associates supported required instructions with the enquiry picker', () => {
     renderForm()
@@ -175,6 +183,21 @@ describe('Contact form preview submission', () => {
 })
 
 describe('Contact form configured production submission', () => {
+  it('shows the Chinese confirmation after an accepted request', async () => {
+    const user = userEvent.setup()
+    const fetch = vi.fn().mockResolvedValue({ ok: true })
+    vi.stubEnv('DEV', false)
+    vi.stubEnv('VITE_CONTACT_FORM_ENDPOINT', 'https://submission.example.invalid/submit')
+    vi.stubGlobal('fetch', fetch)
+    renderForm('zh-Hans')
+
+    await fillValidChineseForm(user)
+    await user.click(screen.getByRole('button', { name: '发送咨询' }))
+
+    expect(await screen.findByRole('status')).toHaveTextContent('提交成功！我们会通过邮件与你联系。你也可以通过微信或社交媒体账号联系我们。')
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
   it('shows the confirmation after an accepted request and can start a new enquiry', async () => {
     const user = userEvent.setup()
     const fetch = vi.fn().mockResolvedValue({ ok: true })

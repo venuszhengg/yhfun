@@ -214,6 +214,10 @@
   line-height: 1.2;
 }
 
+:root[lang='zh-Hans'] .content-main .about-page .companion-section h2 {
+  letter-spacing: normal;
+}
+
 .content-closing-actions {
   display: flex;
   align-items: center;
@@ -593,6 +597,14 @@
 }
 
 @media (min-width: 1024px) {
+  :root[lang='zh-Hans'] .desktop-content-pages :is(
+    .about-intro h2,
+    .about-challenges h2,
+    .content-closing h2
+  ) {
+    letter-spacing: normal;
+  }
+
   .case-studies-page > .case-study-list {
     margin-top: 0;
   }

@@ -608,7 +608,14 @@
   }
 
   .services-option-implementation {
+    position: relative;
     gap: 16px;
+  }
+
+  .services-option-implementation > .services-eyebrow {
+    position: absolute;
+    top: 8px;
+    left: 24px;
   }
 
   .services-option-implementation h3 {
