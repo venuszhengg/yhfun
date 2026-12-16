@@ -75,9 +75,9 @@
 @media (min-width: 1024px) {
   #site-top.desktop-content-pages .about-page .companion-section {
     display: grid;
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
     align-items: center;
-    gap: 80px;
+    gap: clamp(32px, 4vw, 56px);
   }
 
   .companion-section .companion-sticky {
@@ -85,7 +85,7 @@
   }
 
   .content-main .companion-section h2 {
-    max-width: 10ch;
+    max-width: 13ch;
     margin: 0;
     font-size: clamp(40px, 4.5vw, 68px);
     line-height: 1.12;
@@ -100,10 +100,7 @@
   }
 
   .companion-section .companion-principle {
-    display: grid;
-    grid-template-columns: 80px minmax(0, 1fr);
-    align-items: center;
-    gap: 24px;
+    display: block;
     padding: 24px 0;
     border: 0;
   }
@@ -125,7 +122,23 @@
   }
 
   .companion-section .companion-principle-content {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 8px;
     min-width: 0;
+  }
+
+  .companion-section .companion-principle-content img {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  #site-top #main .companion-section .companion-principle-content h3,
+  #site-top #main .companion-section .companion-principle-content p {
+    grid-column: 2;
   }
 
   .companion-section .companion-principle-content[data-reveal-state="pending"] {
@@ -137,7 +150,7 @@
   }
 
   #site-top #main .companion-section .companion-principle h3 {
-    margin-bottom: 8px;
+    margin-bottom: 0;
   }
 }
 
