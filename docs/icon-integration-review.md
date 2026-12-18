@@ -29,6 +29,8 @@ Original filenames are preserved under `public/images/`. All 15 imported files w
 
 Decorative icons use empty alt text because adjacent headings/text provide their meaning. Social platform icons have platform alt labels where the account text alone does not identify the platform. No invented links or keyboard stops were introduced. Existing action and hover behavior is retained.
 
+On 18 December 2026, live browser verification found the apostrophe-named `What you're facing.svg` returned 404 from the production asset route. A path-safe `What-youre-facing.svg` copy with identical bytes is used where that icon appears; the original supplied file remains unchanged.
+
 ## Missing or pending
 
 - Footer WhatsApp: no matching SVG in the supplied folders. Its first 24px slot remains an outlined empty placeholder with an accessible label and tooltip identifying the missing export. YouTube was not substituted for it.

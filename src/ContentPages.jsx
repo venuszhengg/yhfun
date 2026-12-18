@@ -240,7 +240,7 @@ function CaseStudiesPage({ href, language }) {
         <p className="case-story-meta" data-reveal="text"><span><img src={`/images/case-studies-icons/${encodeURIComponent(study.icon)}`} width="24" height="24" alt="" loading="lazy" />{copy.label}</span><span><img src="/images/case-studies-icons/marker%201.svg" width="24" height="24" alt="" loading="lazy" />{copy.location}</span></p>
         <h2 id={`case-title-${index + 1}`} data-reveal="text" data-reveal-order="1">{copy.title}</h2>
         <div className="case-story-detail-list">
-          <div className="case-story-detail"><img className="case-story-detail-icon" src="/images/service-icons/What%20you%27re%20facing.svg" width="40" height="40" alt="" loading="lazy" /><h3>{chinese ? '问题' : 'The challenge'}</h3><p>{copy.challenge}</p></div>
+          <div className="case-story-detail"><img className="case-story-detail-icon" src="/images/service-icons/What-youre-facing.svg" width="40" height="40" alt="" loading="lazy" /><h3>{chinese ? '问题' : 'The challenge'}</h3><p>{copy.challenge}</p></div>
           <div className="case-story-detail"><img className="case-story-detail-icon" src="/images/service-icons/What%20we%20do%20together.svg" width="40" height="40" alt="" loading="lazy" /><h3>{chinese ? '解法' : 'Our approach'}</h3><p>{copy.approach}</p></div>
           <div className="case-story-detail"><img className="case-story-detail-icon" src="/images/service-icons/Let%20feedback%20guide%20decisions.svg" width="40" height="40" alt="" loading="lazy" /><h3>{chinese ? '为什么这样做' : 'Why this approach'}</h3><p>{copy.reason}</p></div>
         </div>

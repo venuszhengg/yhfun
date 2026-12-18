@@ -86,7 +86,7 @@ const COPY = {
     notConfigured: '网站咨询提交功能尚未配置。请稍后重试或直接联系我们。',
     failed: '未能发送您的咨询。已保留填写内容；请检查网络连接后重试。',
     successTitle: (name) => `谢谢您，${name}。`,
-    successMessage: '提交成功！我们会通过邮件与你联系。你也可以通过微信或社交媒体账号联系我们。',
+    successMessage: '提交成功！我们会通过邮件与您联系。您也可以通过微信或其他社交媒体联系我们。',
     successNext: () => '',
     successEmailLabel: '回复至',
     successEnquiryLabel: '咨询类型',
@@ -354,7 +354,15 @@ export default function ContactForm({ href, language = 'en' }) {
           message: values.message.trim(),
         }),
       })
-      if (!response.ok) throw new Error('The submission service returned an unsuccessful response.')
+      let result = null
+      try {
+        result = await response.json()
+      } catch {
+        // A static HTML fallback or malformed response must never look like a sent enquiry.
+      }
+      if (!response.ok || result?.ok !== true) {
+        throw new Error('The submission service did not accept the enquiry.')
+      }
       setSubmittedEnquiry({
         name: values.name.trim(),
         email: values.email.trim(),

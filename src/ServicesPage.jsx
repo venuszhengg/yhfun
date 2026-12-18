@@ -7,19 +7,19 @@ import FeaturedCaseCard from './FeaturedCaseCard.jsx'
 const artworkUrl = (file) => `/images/mockup-illustrations/${encodeURI(file)}`
 
 const individualCards = [
-  ["What you're facing", ['Difficult decisions', 'Upcoming changes', 'Trouble taking action']],
+  ['What-youre-facing', ['Difficult decisions', 'Upcoming changes', 'Trouble taking action']],
   ['What we do together', ['Understand the problem', 'Set priorities', 'Find a starting point']],
   ['Possible deliveries', ['A clear outline of the problem', 'Action steps', 'Feedback notes']],
 ]
 
 const individualCardsZh = [
-  ['面对的问题', ['选择难定', '改变在即', '行动受阻'], "What you're facing"],
+  ['面对的问题', ['选择难定', '改变在即', '行动受阻'], 'What-youre-facing'],
   ['一起做什么', ['理清问题', '排定先后', '找到起点'], 'What we do together'],
   ['可能的交付', ['问题梳理', '行动步骤', '反馈记录'], 'Possible deliveries'],
 ]
 
 const businessCardsZh = [
-  ['面对的问题', ['经营卡点', '协作不畅', '投入难定'], "What you're facing"],
+  ['面对的问题', ['经营卡点', '协作不畅', '投入难定'], 'What-youre-facing'],
   ['一起做什么', ['梳理客户', '理清表达', '梳理流程', '小步试行'], 'What we do together'],
   ['可能的交付', ['问题清单', '试行计划', '工作流程'], 'Possible deliveries'],
 ]
@@ -31,7 +31,7 @@ const aiStepsZh = [
 ]
 
 const businessCards = [
-  ["What you're facing", ['Business bottlenecks', 'Teamwork issues', 'Deciding where to focus resources']],
+  ['What-youre-facing', ['Business bottlenecks', 'Teamwork issues', 'Deciding where to focus resources']],
   ['What we do together', ['Understand your customers', 'Clarify your messages', 'Map your processes', 'Run small trials']],
   ['Possible deliveries', ['A list of issues', 'A pilot plan', 'Workflows']],
 ]

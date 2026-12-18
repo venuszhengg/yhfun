@@ -11,8 +11,8 @@ function hasControlCharacters(value) {
   return [...value].some((character) => character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127)
 }
 
-function respond(status, error) {
-  return Response.json(error ? { error } : { ok: true }, {
+function respond(status, result) {
+  return Response.json(status >= 400 ? { error: result } : { ok: true, ...result }, {
     status,
     headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
   })
@@ -97,7 +97,7 @@ export default {
       const enquiry = validate(await readJson(request))
       if (!enquiry) return respond(400, 'Invalid enquiry')
 
-      await env.CONTACT_EMAIL.send({
+      const emailResult = await env.CONTACT_EMAIL.send({
         from: 'hello@yhfunhq.com',
         to: recipients[enquiry.enquiryType],
         replyTo: enquiry.email,
@@ -111,7 +111,10 @@ export default {
           enquiry.message,
         ].join('\n'),
       })
-      return respond(200)
+      if (typeof emailResult?.messageId !== 'string' || !emailResult.messageId) {
+        throw new Error('Email Service did not return a message ID')
+      }
+      return respond(200, { messageId: emailResult.messageId })
     } catch (error) {
       const code = error && typeof error.code === 'string' && /^E_[A-Z_]+$/.test(error.code) ? error.code : 'UNKNOWN'
       console.error('Contact service could not process an enquiry', code)

@@ -9,7 +9,7 @@ describe('CompanionSection', () => {
 
     const articles = screen.getAllByRole('article')
     const expected = [
-      ['Understand first', 'Start with your situation as it really is.', "What%20you're%20facing.svg"],
+      ['Understand first', 'Start with your situation as it really is.', 'What-youre-facing.svg'],
       ['Then try it out', 'Take small steps and learn from what happens.', 'Bring%20ideas%20into%20the%20workflow.svg'],
       ['Use it again', 'Keep methods you can draw on in future.', 'Let%20feedback%20guide%20decisions.svg'],
     ]
@@ -31,17 +31,11 @@ describe('CompanionSection', () => {
     }
   })
 
-  it('uses the scroll sequence only when the viewport fits and motion is allowed', () => {
-    vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
-      matches: query === '(min-width: 768px) and (min-height: 600px)',
-      media: query,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    }))
-
+  it('keeps all principles visible without a scroll-enhancement state', () => {
     const { container } = render(<CompanionSection language="en" />)
 
-    expect(container.querySelector('.companion-section')).toHaveClass('is-enhanced')
+    expect(container.querySelector('.companion-section')).toBeVisible()
+    expect(screen.getAllByRole('article')).toHaveLength(3)
   })
 
   it('keeps the complete static version when reduced motion is requested', () => {
