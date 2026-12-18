@@ -156,6 +156,8 @@
 
   :root[lang='zh-Hans'] #site-top.desktop-content-pages .about-page .companion-section h2 {
     max-width: 11ch;
+    font-size: var(--type-section-size);
+    line-height: var(--type-section-line);
     letter-spacing: normal;
   }
 }
