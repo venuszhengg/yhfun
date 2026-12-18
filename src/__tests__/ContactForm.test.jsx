@@ -160,9 +160,9 @@ describe('Contact form preview submission', () => {
     expect(xhrSend).not.toHaveBeenCalled()
   })
 
-  it('fails closed outside development when no submission endpoint is configured', async () => {
+  it('uses the same-origin contact endpoint when no override is configured', async () => {
     const user = userEvent.setup()
-    const fetch = vi.fn()
+    const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) })
     const xhrOpen = vi.spyOn(XMLHttpRequest.prototype, 'open').mockImplementation(() => {})
     const xhrSend = vi.spyOn(XMLHttpRequest.prototype, 'send').mockImplementation(() => {})
     vi.stubEnv('DEV', false)
@@ -173,10 +173,8 @@ describe('Contact form preview submission', () => {
     await fillValidForm(user)
     await user.click(screen.getByRole('button', { name: 'Send enquiry' }))
 
-    const status = await screen.findByRole('alert')
-    expect(status).toHaveTextContent('We couldn’t send your enquiry.')
-    expect(screen.queryByRole('status')).not.toBeInTheDocument()
-    expect(fetch).toHaveBeenCalledTimes(1)
+    expect(await screen.findByRole('status')).toHaveTextContent('Thanks for your enquiry. We’ll be in touch.')
+    expect(fetch).toHaveBeenCalledWith('/api/contact', expect.objectContaining({ method: 'POST' }))
     expect(xhrOpen).not.toHaveBeenCalled()
     expect(xhrSend).not.toHaveBeenCalled()
   })
@@ -185,7 +183,7 @@ describe('Contact form preview submission', () => {
 describe('Contact form configured production submission', () => {
   it('shows the Chinese confirmation after an accepted request', async () => {
     const user = userEvent.setup()
-    const fetch = vi.fn().mockResolvedValue({ ok: true })
+    const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) })
     vi.stubEnv('DEV', false)
     vi.stubEnv('VITE_CONTACT_FORM_ENDPOINT', 'https://submission.example.invalid/submit')
     vi.stubGlobal('fetch', fetch)
@@ -200,7 +198,7 @@ describe('Contact form configured production submission', () => {
 
   it('shows the confirmation after an accepted request and can start a new enquiry', async () => {
     const user = userEvent.setup()
-    const fetch = vi.fn().mockResolvedValue({ ok: true })
+    const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) })
     vi.stubEnv('DEV', false)
     vi.stubEnv('VITE_CONTACT_FORM_ENDPOINT', 'https://submission.example.invalid/submit')
     vi.stubGlobal('fetch', fetch)
@@ -234,7 +232,7 @@ describe('Contact form configured production submission', () => {
     ['a network error', () => Promise.reject(new Error('Network error'))],
   ])('preserves the form and allows retry after %s', async (_description, failure) => {
     const user = userEvent.setup()
-    const fetch = vi.fn().mockImplementationOnce(failure).mockResolvedValueOnce({ ok: true })
+    const fetch = vi.fn().mockImplementationOnce(failure).mockResolvedValueOnce({ ok: true, json: async () => ({ ok: true }) })
     vi.stubEnv('DEV', false)
     vi.stubEnv('VITE_CONTACT_FORM_ENDPOINT', 'https://submission.example.invalid/submit')
     vi.stubGlobal('fetch', fetch)
@@ -251,5 +249,22 @@ describe('Contact form configured production submission', () => {
     await user.click(screen.getByRole('button', { name: 'Send enquiry' }))
     expect(await screen.findByRole('status')).toHaveTextContent('Thanks for your enquiry. We’ll be in touch. Feel free to reach out on WeChat or our other social channels.')
     expect(fetch).toHaveBeenCalledTimes(2)
+  })
+
+  it('does not report success for a 200 HTML fallback and keeps the enquiry for retry', async () => {
+    const user = userEvent.setup()
+    const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => { throw new SyntaxError('HTML response') } })
+    vi.stubEnv('DEV', false)
+    vi.stubEnv('VITE_CONTACT_FORM_ENDPOINT', '')
+    vi.stubGlobal('fetch', fetch)
+    renderForm()
+
+    await fillValidForm(user)
+    await user.click(screen.getByRole('button', { name: 'Send enquiry' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('We couldn’t send your enquiry.')
+    expect(screen.getByLabelText('Your name')).toHaveValue('Alex Murphy')
+    expect(screen.getByLabelText('Email address')).toHaveValue('alex@example.com')
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 })

@@ -24,36 +24,31 @@ React + Vite already existed in this folder. Existing shared CSS was extended. T
 
 The site includes English and Simplified Chinese routes, approved Case Studies content, and responsive adaptations for mobile and tablet. The desktop maps below document their original scope, not the current limits of the implementation. Responsive visual checks have covered representative routes and widths, but a complete comparison with the references and the missing pre-refactor baseline remains outstanding.
 
-The Contact form simulates a realistic success message in Vite development mode without sending or storing an enquiry, even if an endpoint is configured. A production build without `VITE_CONTACT_FORM_ENDPOINT` fails closed; when an endpoint is configured at build time, the production code can POST real enquiries. No endpoint is configured by this project. Do not configure one until the submission service, privacy and delivery are explicitly approved and verified. See [the Contact integration notes](docs/content-pages-map.md#interactions-and-scope).
+The Contact form simulates success in Vite development mode without sending or storing an enquiry. Production forms POST to the same-origin `/api/contact` Worker. The browser only shows success when the endpoint returns HTTP success with `{ "ok": true }`; errors keep the entered values available for retry. The Worker validates each request, applies rate limits and sends enquiries to `hello@yhfunhq.com`. See [the Contact integration notes](docs/content-pages-map.md#interactions-and-scope).
 
 Run `npm test`, `npm run lint`, and `npm run build` for automated verification. These checks do not establish visual parity or deployment readiness. GitHub synchronization and deployment are separate; a push may trigger a hosting integration, so verify the deployment target first.
 
 ## Cloudflare Workers build preparation
 
-The existing Cloudflare project is a Workers Builds integration, so the static React/Vite site can use Workers static assets without switching to Pages. `wrangler.jsonc` points Wrangler at Vite's `dist` output, enables single-page application navigation fallback, and provides the required `previews` block. Build before running any Wrangler deployment command.
+The existing Cloudflare project is a Workers Builds integration, so the React/Vite site uses Workers static assets without switching to Pages. `wrangler.jsonc` deploys the `yhfun-site` Worker, its `dist` assets and the same-origin contact route. Build before running any Wrangler deployment command.
 
-Once publishing is approved and these changes are present on the selected production branch, configure Workers & Pages → `yhfun` → Settings → Build:
+The production Worker is `yhfun-site`. Configure Workers & Pages → `yhfun-site` → Settings → Build:
 
 - Repository: `venuszhengg/yhfun`; root directory: `/` (repository root).
 - Production branch: `main`; build command: `npm run build`; deploy command: `npx wrangler deploy`.
 - Use Node.js 24 (Workers Builds currently defaults to Node 24); check that no build variable overrides it with an unsupported version.
 - In the separate Previews Base settings, set the build command to `npm run build` if preview builds are desired; keep the preview command as `npx wrangler preview` and the root directory as `/`. Preview builds and Preview URLs are separate controls. Leave Preview URLs disabled unless publication is authorized.
-- Review branch and preview settings before pushing: enabled preview builds can publish branch previews, and existing integrations may use an older preview model. Do not change production settings, merge, or deploy without approval.
+- Review branch and preview settings before pushing: enabled preview builds can publish branch previews, and existing integrations may use an older preview model.
 
-The 9 November dashboard screenshots showed the production build command set correctly but the Previews Base build command empty. The Wrangler configuration does not run Vite by itself. A local `npx wrangler deploy --dry-run` validates packaging without deploying; it does not verify the dashboard, Cloudflare account, domains, or production delivery. Keep `VITE_CONTACT_FORM_ENDPOINT` unset until the submission service, privacy and delivery have been approved and tested.
+The 9 November dashboard screenshots showed the production build command set correctly but the Previews Base build command empty. The Wrangler configuration does not run Vite by itself. A local `npm run build` followed by `npx wrangler deploy --dry-run` validates the build and package without deploying; it does not verify the dashboard, Cloudflare account, domains, or email delivery.
 
-### Contact form preparation (not enabled)
+### Contact form service
 
-`worker/contact.js` and `wrangler.contact.jsonc` prepare a same-origin `/api/contact` endpoint. General enquiries go to `hello@yhfunhq.com` and free discovery call enquiries to `info@yhfunhq.com`; replies use the visitor's address. The Worker validates input, restricts sender and destinations, and applies per-IP and global Cloudflare rate limits. Cloudflare's rate limits are approximate per location, not a complete spam prevention system.
+`worker/contact.js` handles the same-origin `/api/contact` endpoint and the main `wrangler.jsonc` configures the `yhfun-site` Worker, static assets, email binding and per-IP/global Cloudflare rate limits. Both general enquiries and discovery-call enquiries are sent to `hello@yhfunhq.com`; replies use the visitor's address. Cloudflare's rate limits are approximate per location, not a complete spam prevention system.
 
-The normal `wrangler.jsonc` still deploys only static assets, and the production form still fails closed without `VITE_CONTACT_FORM_ENDPOINT`. Do not enable the endpoint or deploy the alternate configuration until explicitly approved. Before activation:
+The form requires an active Worker route and an enabled Cloudflare Email Service sender/destination configuration. A returned Worker success means the send was accepted by the email binding; it does not prove final inbox arrival. Check the recipient mailbox for delivery.
 
-1. Confirm Cloudflare Email Service supports this account, onboard the sending domain if required, and verify both receiving addresses. Review any plan, cost, DNS and existing mail-delivery implications before changing account settings.
-2. Verify that rate-limit namespace IDs `719825331` and `719825332` do not conflict with existing account usage. Review spam controls, privacy policy and delivery monitoring.
-3. With authorization, configure the build variable `VITE_CONTACT_FORM_ENDPOINT=/api/contact` and use `npx wrangler deploy --config wrangler.contact.jsonc` as the deploy command. This deploys the site and must not be run as a test without publication approval.
-4. Perform approved end-to-end delivery and failure tests for both enquiry types, languages and inboxes. An accepted send is not proof of final inbox delivery.
-
-Locally, `npx wrangler deploy --dry-run --config wrangler.contact.jsonc` checks the Worker configuration without deployment. A local `wrangler dev --local --config wrangler.contact.jsonc` uses Cloudflare's simulated email binding, not real delivery. Never enable a remote email binding for unapproved tests.
+For local checks, `npx wrangler deploy --dry-run` validates the configuration without publishing. `npx wrangler dev --local` uses a simulated email binding; it cannot confirm real delivery.
 
 ## Preview
 

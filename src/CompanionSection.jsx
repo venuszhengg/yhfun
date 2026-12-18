@@ -6,7 +6,7 @@ const principles = [
     description: 'Start with your situation as it really is.',
     chineseTitle: '先理解',
     chineseDescription: '从你的真实处境出发。',
-    icon: "What you're facing.svg",
+    icon: 'What-youre-facing.svg',
   },
   {
     title: 'Then try it out',

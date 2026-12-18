@@ -13,7 +13,7 @@ const valid = {
 function environment() {
   return {
     ASSETS: { fetch: vi.fn().mockResolvedValue(new Response('asset')) },
-    CONTACT_EMAIL: { send: vi.fn().mockResolvedValue({}) },
+    CONTACT_EMAIL: { send: vi.fn().mockResolvedValue({ messageId: 'test-message-id' }) },
     CONTACT_RATE_LIMIT: { limit: vi.fn().mockResolvedValue({ success: true }) },
     CONTACT_GLOBAL_RATE_LIMIT: { limit: vi.fn().mockResolvedValue({ success: true }) },
   }
@@ -34,6 +34,7 @@ describe('contact Worker', () => {
     const env = environment()
     const response = await worker.fetch(request({ ...valid, enquiryType }), env)
     expect(response.status).toBe(200)
+    expect(await response.clone().json()).toEqual({ ok: true, messageId: 'test-message-id' })
     expect(env.CONTACT_EMAIL.send).toHaveBeenCalledOnce()
     expect(env.CONTACT_EMAIL.send).toHaveBeenCalledWith(expect.objectContaining({
       from: 'hello@yhfunhq.com',
@@ -107,7 +108,7 @@ describe('contact Worker', () => {
     expect(env.CONTACT_EMAIL.send).not.toHaveBeenCalled()
   })
 
-  it('reports a delivery failure without a false success', async () => {
+  it('reports a send rejection without a false success', async () => {
     const env = environment()
     env.CONTACT_EMAIL.send.mockRejectedValue(new Error('delivery failed'))
     const logger = vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -115,6 +116,16 @@ describe('contact Worker', () => {
     expect(response.status).toBe(503)
     expect(await response.json()).toEqual({ error: 'Service unavailable' })
     expect(logger).toHaveBeenCalled()
+    logger.mockRestore()
+  })
+
+  it('does not report success without an Email Service message ID', async () => {
+    const env = environment()
+    env.CONTACT_EMAIL.send.mockResolvedValue({})
+    const logger = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const response = await worker.fetch(request(), env)
+    expect(response.status).toBe(503)
+    expect(await response.json()).toEqual({ error: 'Service unavailable' })
     logger.mockRestore()
   })
 })

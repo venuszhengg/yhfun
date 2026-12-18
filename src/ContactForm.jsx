@@ -354,7 +354,15 @@ export default function ContactForm({ href, language = 'en' }) {
           message: values.message.trim(),
         }),
       })
-      if (!response.ok) throw new Error('The submission service returned an unsuccessful response.')
+      let result = null
+      try {
+        result = await response.json()
+      } catch {
+        // A static HTML fallback or malformed response must never look like a sent enquiry.
+      }
+      if (!response.ok || result?.ok !== true) {
+        throw new Error('The submission service did not accept the enquiry.')
+      }
       setSubmittedEnquiry({
         name: values.name.trim(),
         email: values.email.trim(),
